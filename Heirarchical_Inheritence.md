@@ -31,6 +31,96 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
+
+```python
+class Details:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def getName(self):
+        return self.name
+
+    def getAge(self):
+        return self.age
+
+
+class Employee(Details):
+    def __init__(self, name, age, employee_id, department):
+        super().__init__(name, age)
+        self.employee_id = employee_id
+        self.department = department
+
+    def getEmployeeDetails(self):
+        print("Employee Details")
+        print("Name:", self.getName())
+        print("Age:", self.getAge())
+        print("Employee ID:", self.employee_id)
+        print("Department:", self.department)
+
+
+class Patient(Details):
+    def __init__(self, name, age, patient_id, disease):
+        super().__init__(name, age)
+        self.patient_id = patient_id
+        self.disease = disease
+
+    def getPatientDetails(self):
+        print("Patient Details")
+        print("Name:", self.getName())
+        print("Age:", self.getAge())
+        print("Patient ID:", self.patient_id)
+        print("Disease:", self.disease)
+
+
+print("Enter Employee details:")
+emp_name = input("Name: ")
+emp_age = int(input("Age: "))
+emp_id = input("Employee ID: ")
+emp_dept = input("Department: ")
+emp = Employee(emp_name, emp_age, emp_id, emp_dept)
+
+print("\nEnter Patient details:")
+pat_name = input("Name: ")
+pat_age = int(input("Age: "))
+pat_id = input("Patient ID: ")
+pat_disease = input("Disease: ")
+pat = Patient(pat_name, pat_age, pat_id, pat_disease)
+
+print()
+emp.getEmployeeDetails()
+print()
+pat.getPatientDetails()
+```
+
 ## Sample Output
 
+```
+Enter Employee details:
+Name: Ravi
+Age: 30
+Employee ID: E101
+Department: Finance
+
+Enter Patient details:
+Name: Meena
+Age: 45
+Patient ID: P202
+Disease: Asthma
+
+Employee Details
+Name: Ravi
+Age: 30
+Employee ID: E101
+Department: Finance
+
+Patient Details
+Name: Meena
+Age: 45
+Patient ID: P202
+Disease: Asthma
+```
+
+## Result
+
+The program used hierarchical inheritance, where `Employee` and `Patient` both inherit from the base class `Details`. The shared `name` and `age` attributes and their getter methods are defined once in `Details`, while each derived class adds its own attributes and display method. The program collected the details for one employee and one patient and displayed both correctly.
