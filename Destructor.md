@@ -20,10 +20,29 @@ The program defines a class `Demo` with:
 4. Outside the class:
    - Create an instance of the `Demo` class.
    - Delete the object using the `del` keyword.
+
 ## Program
-Add code Here
+
+```python
+class Demo:
+    def __init__(self):
+        self.status = "Alive"
+        print(self.status)
+
+    def __del__(self):
+        print("Object is being destroyed")
+
+obj = Demo()
+del obj
+```
 
 ## 🧪 Output
 
+```
+Alive
+Object is being destroyed
+```
+
 ## Result
 
+The program created a `Demo` object, which initialized `status` to `"Alive"` and printed it. Deleting the object with `del` removed its last reference, so Python called the `__del__` destructor, which printed the destruction message.
